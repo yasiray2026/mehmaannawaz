@@ -164,6 +164,35 @@ nav a{font-size:1.25rem;padding:12px 8px}
 }
 @media(max-width:480px){.grid{columns:1}.item{grid-template-columns:1fr}.item .price{grid-row:auto;grid-column:1}.item a{grid-column:1;text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span i,.tag,.sub,.cta,.info{opacity:1;transform:none}}
+/* mobile fit fixes */
+html{overflow-x:hidden}
+h1,h2,h3,h4,p{overflow-wrap:break-word}
+@media(max-width:900px){
+.wrap{padding:0 20px}
+header,header.solid{padding-left:20px;padding-right:20px}
+.hero .wrap,.two,.dishes,.facts{grid-template-columns:minmax(0,1fr)}
+.two{gap:32px}
+.hero .wrap{gap:28px}
+.two>*,.hero .wrap>*,.dishes>*,.facts>*{min-width:0}
+.dishes{max-width:100%}
+.hero h1{font-size:clamp(2.8rem,15vw,4.6rem)}
+h2{font-size:clamp(1.9rem,8vw,2.6rem)}
+.inner{padding:110px 0 70px}
+.sec{padding:64px 0}
+.big{font-size:2rem}
+.hours{padding:26px 22px}
+.card{padding:22px}
+.quote{padding-left:16px;margin:22px 0}
+.map{min-height:300px}
+.lead{max-width:100%}
+}
+@media(max-width:480px){
+.logo{font-size:1.35rem;gap:8px}
+.logo svg{width:28px;height:28px}
+.item h4{font-size:1.35rem}
+.cta .btn{width:100%;text-align:center}
+.info{gap:8px 24px}
+}
 </style>
 </head>
 <body>
