@@ -134,7 +134,7 @@ linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(9
 footer{border-top:1px solid var(--line);background:var(--char);padding:48px 0 100px;text-align:center}
 footer .logo{display:block;margin-bottom:6px}
 footer p{color:var(--mute);font-size:.95rem}
-.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:#25d366;color:#06240f;font-weight:500;padding:14px 22px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:wob 3.5s 2s infinite}
+.wa{position:fixed;right:20px;bottom:96px;z-index:60;display:flex;align-items:center;gap:10px;background:#25d366;color:#06240f;font-weight:500;padding:14px 22px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:wob 3.5s 2s infinite}
 .wa svg{width:24px;height:24px;fill:currentColor}
 @keyframes wob{0%,90%,100%{transform:none}94%{transform:translateY(-6px)}97%{transform:translateY(0)}}
 #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--panel);border:1px solid var(--gold);padding:14px 24px;z-index:95;opacity:0;pointer-events:none;transition:.4s;max-width:90vw;text-align:center}
@@ -173,7 +173,7 @@ nav a{font-size:1.25rem;padding:12px 8px}
 .list>*{min-width:0}
 footer p a{color:var(--gold2)}
 .info a{color:var(--cream);border-bottom:1px solid var(--line)}
-.call{position:fixed;right:20px;bottom:84px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1208;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.call{position:fixed;right:20px;bottom:164px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1208;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .call svg{width:24px;height:24px;fill:currentColor}
 @media(max-width:900px){.list{grid-template-columns:minmax(0,1fr)}}
 /* seo additions */
@@ -409,5 +409,5 @@ document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>document.get
 const toast=document.getElementById('toast');
 document.getElementById('ai').onclick=()=>{toast.textContent='Our AI voice assistant is coming soon. For now, tap Order on WhatsApp.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),3600)};
 </script>
-<script id="retell-widget" src="https://dashboard.retellai.com/retell-widget.js" data-public-key="public_key_8b420d2d8f041f45278b1" data-voice-public-key="public_key_8b420d2d8f041f45278b1" data-voice-agent-id="agent_c43e0250f9652b2003d58d7cbc" data-title="Mehmaan Nawaz" data-fab-text="Talk to Ayesha" data-color="#c9a227"></script></body>
+<script id="retell-widget" src="https://dashboard.retellai.com/retell-widget.js" data-voice-public-key="public_key_8b420d2d8f041f45278b1" data-voice-agent-id="agent_c43e0250f9652b2003d58d7cbc" data-title="Mehmaan Nawaz" data-fab-text="Talk to Ayesha" data-color="#c9a227"></script></body>
 </html>
