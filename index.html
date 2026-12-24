@@ -409,5 +409,18 @@ document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>document.get
 const toast=document.getElementById('toast');
 document.getElementById('ai').onclick=()=>{toast.textContent='Our AI voice assistant is coming soon. For now, tap Order on WhatsApp.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),3600)};
 </script>
-<script id="retell-widget" src="https://dashboard.retellai.com/retell-widget.js" data-voice-public-key="public_key_8b420d2d8f041f45278b1" data-voice-agent-id="agent_c43e0250f9652b2003d58d7cbc" data-title="Mehmaan Nawaz" data-fab-text="Talk to Ayesha" data-color="#c9a227"></script></body>
+<button id="ayeshaBtn" style="position:fixed;right:20px;bottom:20px;z-index:61;background:linear-gradient(135deg,#e8c766,#c9a227);color:#1a1208;border:none;font-weight:600;padding:14px 22px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;font-size:15px">🎙 Talk to Ayesha</button>
+<script type="module">
+const btn=document.getElementById('ayeshaBtn');let call=null;
+btn.onclick=async()=>{
+ if(call){await call.end();call=null;btn.textContent='🎙 Talk to Ayesha';return;}
+ btn.textContent='Connecting...';
+ try{
+  const {RetellClient}=await import('https://esm.sh/retell-client-js-sdk@3.0.4?deps=livekit-client@2.24.0,eventemitter3@5.0.4');
+  const client=new RetellClient({key:'public_key_8b420d2d8f041f45278b1'});
+  call=client.createWebCall({agent_id:'agent_c43e0250f9652b2003d58d7cbc',hooks:{onStatus:(st)=>{if(st==='live')btn.textContent='🔴 End call';if(st==='ended'){call=null;btn.textContent='🎙 Talk to Ayesha';}},onError:()=>{call=null;btn.textContent='🎙 Talk to Ayesha';}}});
+  await call.ready;
+ }catch(e){call=null;btn.textContent='🎙 Talk to Ayesha';}
+};
+</script></body>
 </html>
